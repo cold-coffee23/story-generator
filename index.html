@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Cinematic Story Engine</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Poppins,sans-serif;
+}
+
+body{
+  height:100vh;
+  overflow:hidden;
+  color:#fff;
+  background:linear-gradient(135deg,#1a0f1f,#2b1b2f,#0f172a,#111827);
+  background-size:300% 300%;
+  animation:bg 12s ease infinite;
+}
+
+@keyframes bg{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+
+/* 🌫 floating light particles */
+.particle{
+  position:absolute;
+  width:8px;
+  height:8px;
+  background:#fbbf24;
+  border-radius:50%;
+  opacity:0.3;
+  animation:float 8s infinite ease-in-out;
+}
+
+@keyframes float{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-30px)}
+}
+
+/* ---------- PAGES ---------- */
+.page{
+  position:absolute;
+  inset:0;
+  display:none;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  padding:20px;
+}
+
+.active{
+  display:flex;
+}
+
+/* ---------- INTRO ---------- */
+.title{
+  font-size:34px;
+  font-weight:600;
+  animation:fadeUp 1.2s ease;
+}
+
+.sub{
+  margin-top:10px;
+  opacity:0.7;
+  animation:fadeUp 1.6s ease;
+}
+
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(20px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+.btn{
+  margin-top:20px;
+  padding:12px 22px;
+  border:none;
+  border-radius:12px;
+  background:#fbbf24;
+  color:#111;
+  cursor:pointer;
+  animation:fadeUp 2s ease;
+  transition:0.2s;
+}
+
+.btn:active{
+  transform:scale(0.97);
+}
+
+/* ---------- LANDING (CARDS) ---------- */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+  width:90%;
+  max-width:500px;
+  animation:fadeUp 0.8s ease;
+}
+
+.card{
+  background:rgba(255,255,255,0.06);
+  border:1px solid rgba(255,255,255,0.1);
+  padding:14px;
+  border-radius:14px;
+  cursor:pointer;
+  transition:0.3s;
+  text-align:center;
+}
+
+.card:hover{
+  transform:translateY(-5px);
+  background:rgba(255,255,255,0.1);
+}
+
+.small{
+  font-size:12px;
+  opacity:0.7;
+}
+
+/* ---------- STORY ---------- */
+.storyBox{
+  width:90%;
+  max-width:700px;
+  background:rgba(255,255,255,0.06);
+  padding:22px;
+  border-radius:16px;
+  border:1px solid rgba(255,255,255,0.1);
+  line-height:1.7;
+  white-space:pre-wrap;
+  animation:fadeUp 0.8s ease;
+}
+
+/* ---------- BACK ---------- */
+.back{
+  margin-top:15px;
+  background:#374151;
+  color:white;
+  padding:10px 18px;
+  border:none;
+  border-radius:10px;
+}
+
+/* mobile */
+@media(max-width:600px){
+  .grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🌫 particles -->
+<div class="particle" style="top:20%;left:10%"></div>
+<div class="particle" style="top:60%;left:80%"></div>
+<div class="particle" style="top:30%;left:50%"></div>
+
+<!-- 🌌 INTRO -->
+<div class="page active" id="intro">
+  <div class="title">📖 Cinematic Story Engine</div>
+  <div class="sub">Choose a scene. Enter a world.</div>
+  <button class="btn" onclick="go()">Start</button>
+</div>
+
+<!-- 🎬 LANDING -->
+<div class="page" id="landing">
+
+  <div class="grid">
+
+    <div class="card" onclick="generate('rain')">
+      🌧 Rain Night
+      <div class="small">memories + silence</div>
+    </div>
+
+    <div class="card" onclick="generate('train')">
+      🚆 Train Journey
+      <div class="small">motion + change</div>
+    </div>
+
+    <div class="card" onclick="generate('city')">
+      🌃 City Lights
+      <div class="small">lost + alive</div>
+    </div>
+
+    <div class="card" onclick="generate('ocean')">
+      🌊 Ocean View
+      <div class="small">infinite + calm</div>
+    </div>
+
+  </div>
+
+</div>
+
+<!-- 📖 STORY -->
+<div class="page" id="story">
+
+  <div class="storyBox" id="text"></div>
+  <button class="back" onclick="back()">← Back</button>
+
+</div>
+
+<script>
+
+function show(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function go(){
+  show('landing');
+}
+
+function back(){
+  show('landing');
+}
+
+/* 📖 better cinematic but still readable */
+function generate(type){
+
+let story="";
+
+if(type==="rain"){
+story=`Rain fell like it was trying to wash away time itself.
+
+You stood under a broken streetlight, watching the world blur into silver reflections.
+
+Every drop felt like a memory returning without permission.
+
+You didn’t move. Because for once, silence wasn’t empty — it was honest.`;
+}
+
+if(type==="train"){
+story=`The train didn’t wait for anything — not people, not feelings, not hesitation.
+
+You watched landscapes dissolve into motion outside the window.
+
+Somewhere between stations, you stopped feeling like one version of yourself.
+
+And started becoming something you couldn’t name yet.`;
+}
+
+if(type==="city"){
+story=`The city was alive in a way that didn’t care if you were lost.
+
+Lights blinked like thoughts you couldn’t finish.
+
+People passed like unfinished stories.
+
+And somehow, being invisible here felt like belonging.`;
+}
+
+if(type==="ocean"){
+story=`The ocean stretched farther than your thoughts could follow.
+
+Every wave arrived like it had something to say, but never stayed long enough to explain.
+
+You stood still, letting infinity feel normal for a moment.
+
+And realized silence can be louder than everything else combined.`;
+}
+
+document.getElementById("text").innerText=story;
+show('story');
+}
+
+</script>
+
+</body>
+</html>
